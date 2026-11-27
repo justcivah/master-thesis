@@ -1,0 +1,16 @@
+# Override: GPU NVIDIA tramite NVIDIA Container Toolkit.
+# Requisiti sull'host (una tantum): driver NVIDIA proprietario + pacchetto nvidia-container-toolkit
+#   sudo nvidia-ctk runtime configure --runtime=docker && sudo systemctl restart docker
+# 'graphics' serve per OpenGL/EGL (finestra e rendering), 'compute' per CUDA/PyTorch.
+services:
+  habitat:
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: graphics,utility,compute,display
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, graphics, utility, compute, display]

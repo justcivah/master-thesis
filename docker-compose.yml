@@ -1,0 +1,24 @@
+# Uso consigliato: ./run.sh [comando]   (genera l'auth X e sceglie i file compose giusti)
+services:
+  habitat:
+    build:
+      context: .
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    image: habitat3-sim:0.3.3
+    working_dir: /work
+    stdin_open: true
+    tty: true
+    shm_size: "2gb"
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/.docker.xauth
+      QT_X11_NO_MITSHM: "1"
+      # Wayland nativo non serve: si usa X11/XWayland, il caso piu' portabile.
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTH_FILE:-/tmp/.docker.xauth}:/tmp/.docker.xauth:ro
+      - ./data:/work/data
+      - ./scripts:/work/scripts
+      - ./workspace:/work/workspace

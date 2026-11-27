@@ -1,0 +1,13 @@
+# Override: Mesa con accelerazione GPU tramite DRI (/dev/dri): iGPU Intel, GPU AMD.
+# Aggiunto da run.sh solo se /dev/dri esiste e non e' attiva una GPU NVIDIA.
+# Senza questo file Mesa ripiega su llvmpipe (rendering su CPU).
+services:
+  habitat:
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-992}"
+    environment:
+      __GLX_VENDOR_LIBRARY_NAME: mesa
+      __EGL_VENDOR_LIBRARY_FILENAMES: /usr/share/glvnd/egl_vendor.d/50_mesa.json
